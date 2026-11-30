@@ -1,0 +1,319 @@
+{
+  "features": [
+    "front_gap_min",
+    "behind_eta_min",
+    "sched_dev_min",
+    "delay_alert",
+    "stop",
+    "hour",
+    "weekend",
+    "old_feed",
+    "behind_stops"
+  ],
+  "splits": [
+    [
+      "old",
+      "2022-01-01",
+      "2024-11-30"
+    ],
+    [
+      "train",
+      "2025-04-01",
+      "2025-11-30"
+    ],
+    [
+      "tune",
+      "2026-02-01",
+      "2026-05-31"
+    ],
+    [
+      "test",
+      "2026-09-01",
+      "2026-11-16"
+    ]
+  ],
+  "training_data": "2025 + 2022\u20132024, with old_feed flag",
+  "best_model": "LightGBM",
+  "base_rate": {
+    "old": 0.013042531176822959,
+    "train": 0.008332263997604688,
+    "tune": 0.006851116594231034,
+    "test": 0.007339361523517138,
+    "fit": 0.01211610326197603,
+    "dev": 0.007731172739102147
+  },
+  "models": {
+    "LightGBM": {
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 63,
+        "min_child_samples": 50,
+        "reg_lambda": 20,
+        "subsample": 0.6,
+        "colsample_bytree": 0.8,
+        "scale_pos_weight": 1,
+        "trees": 99
+      },
+      "configs_tried": 40,
+      "tune_ap": 0.22381455671717085,
+      "dev_ap": 0.25080555605267896,
+      "test_ap": 0.27444471928336556,
+      "test_roc_auc": 0.9745894443504804,
+      "threshold": 0.1654083822782408,
+      "flagged": 448,
+      "caught": 132,
+      "precision": 0.29464285714285715,
+      "recall": 0.43137254901960786,
+      "accuracy": 0.9882474276257406,
+      "f1": 0.35013262599469497,
+      "test_ap_vs_random": 37.39354144144235
+    },
+    "Ensemble (LightGBM + XGBoost)": {
+      "params": "mean of the two probabilities",
+      "configs_tried": 0,
+      "tune_ap": NaN,
+      "dev_ap": 0.24950426346487223,
+      "test_ap": 0.2759093645620397,
+      "test_roc_auc": 0.9734566646626274,
+      "threshold": 0.1315705163642198,
+      "flagged": 480,
+      "caught": 142,
+      "precision": 0.29583333333333334,
+      "recall": 0.46405228758169936,
+      "accuracy": 0.9879596095267791,
+      "f1": 0.361323155216285,
+      "test_ap_vs_random": 37.59310175387294
+    },
+    "Blend: NN + XGBoost": {
+      "params": {
+        "weight_on_nn": 0.30000000000000004
+      },
+      "configs_tried": 21,
+      "tune_ap": NaN,
+      "dev_ap": 0.24927917263030205,
+      "test_ap": 0.27530579311324893,
+      "test_roc_auc": 0.9759415786997621,
+      "threshold": 0.22163960933685303,
+      "flagged": 477,
+      "caught": 143,
+      "precision": 0.29979035639413,
+      "recall": 0.4673202614379085,
+      "accuracy": 0.9880795337346797,
+      "f1": 0.3652618135376756,
+      "test_ap_vs_random": 37.51086415774734
+    },
+    "Stack: logistic + stop (round 2)": {
+      "params": {
+        "CatBoost": 0.617,
+        "LightGBM": 0.55,
+        "Extra Trees": 0.545,
+        "Neural network": 0.364,
+        "November boosting (retrained)": 0.32,
+        "Logistic regression": -0.094,
+        "XGBoost": -0.284
+      },
+      "configs_tried": 1,
+      "tune_ap": NaN,
+      "dev_ap": 0.24823349128656452,
+      "test_ap": 0.2752303084340772,
+      "test_roc_auc": 0.9755507989231567,
+      "threshold": 0.1497168844586976,
+      "flagged": 545,
+      "caught": 147,
+      "precision": 0.26972477064220185,
+      "recall": 0.4803921568627451,
+      "accuracy": 0.9866404432398724,
+      "f1": 0.34547591069330197,
+      "test_ap_vs_random": 37.500579246869215
+    },
+    "Stack: 3-layer (blend of meta models)": {
+      "params": "mean log-odds of Meta: logistic, Meta: Extra Trees, Meta: Random Forest",
+      "configs_tried": 0,
+      "tune_ap": NaN,
+      "dev_ap": 0.2455796308652769,
+      "test_ap": 0.27288802180572364,
+      "test_roc_auc": 0.974854517640047,
+      "threshold": 0.15169867789719466,
+      "flagged": 528,
+      "caught": 149,
+      "precision": 0.2821969696969697,
+      "recall": 0.4869281045751634,
+      "accuracy": 0.9871441249130549,
+      "f1": 0.35731414868105515,
+      "test_ap_vs_random": 37.18143886649031
+    },
+    "Neural network": {
+      "params": {
+        "hidden": "(128, 64)",
+        "dropout": 0.1,
+        "weight_decay": 0.0001,
+        "pos_weight": 5,
+        "epochs": 16,
+        "seeds_averaged": 3
+      },
+      "configs_tried": 16,
+      "tune_ap": 0.212810398911609,
+      "dev_ap": 0.2455453818795106,
+      "test_ap": 0.2637088750605795,
+      "test_roc_auc": 0.9758251896533454,
+      "threshold": 0.4866272211074829,
+      "flagged": 495,
+      "caught": 146,
+      "precision": 0.29494949494949496,
+      "recall": 0.477124183006536,
+      "accuracy": 0.9877917156357182,
+      "f1": 0.36454431960049943,
+      "test_ap_vs_random": 35.93076512385863
+    },
+    "Meta: Extra Trees": {
+      "params": "leaf=50, features=0.3",
+      "configs_tried": 4,
+      "tune_ap": NaN,
+      "dev_ap": 0.2447832292094232,
+      "test_ap": 0.2750451649463022,
+      "test_roc_auc": 0.975623917143633,
+      "threshold": 0.16926262481541687,
+      "flagged": 470,
+      "caught": 138,
+      "precision": 0.2936170212765957,
+      "recall": 0.45098039215686275,
+      "accuracy": 0.9880075792099393,
+      "f1": 0.35567010309278346,
+      "test_ap_vs_random": 37.475353144137834
+    },
+    "Meta: logistic": {
+      "params": "C=0.01",
+      "configs_tried": 3,
+      "tune_ap": NaN,
+      "dev_ap": 0.24408320503649608,
+      "test_ap": 0.27125413182175184,
+      "test_roc_auc": 0.9750773466013688,
+      "threshold": 0.14843013981027103,
+      "flagged": 534,
+      "caught": 146,
+      "precision": 0.27340823970037453,
+      "recall": 0.477124183006536,
+      "accuracy": 0.9868563068140935,
+      "f1": 0.3476190476190476,
+      "test_ap_vs_random": 36.95881868641928
+    },
+    "XGBoost": {
+      "params": {
+        "learning_rate": 0.01,
+        "max_depth": 6,
+        "min_child_weight": 20,
+        "reg_lambda": 20,
+        "gamma": 0.5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "scale_pos_weight": 1,
+        "trees": 116
+      },
+      "configs_tried": 40,
+      "tune_ap": 0.22438931095459974,
+      "dev_ap": 0.2422301296754014,
+      "test_ap": 0.27724480180827415,
+      "test_roc_auc": 0.9695042142468089,
+      "threshold": 0.11397187411785126,
+      "flagged": 444,
+      "caught": 134,
+      "precision": 0.30180180180180183,
+      "recall": 0.43790849673202614,
+      "accuracy": 0.9884393063583815,
+      "f1": 0.35733333333333334,
+      "test_ap_vs_random": 37.77505726075939
+    },
+    "CatBoost": {
+      "params": {
+        "depth": 8,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 3.0,
+        "auto_class_weights": "SqrtBalanced",
+        "trees": 152
+      },
+      "configs_tried": 12,
+      "tune_ap": 0.21739405104955067,
+      "dev_ap": 0.24175864218141932,
+      "test_ap": 0.2782289943072507,
+      "test_roc_auc": 0.9721322457511287,
+      "threshold": 0.63600289045752,
+      "flagged": 436,
+      "caught": 131,
+      "precision": 0.30045871559633025,
+      "recall": 0.42810457516339867,
+      "accuracy": 0.9884872760415417,
+      "f1": 0.353099730458221,
+      "test_ap_vs_random": 37.90915509690262
+    },
+    "Meta: Random Forest": {
+      "params": "leaf=50, features=0.3",
+      "configs_tried": 4,
+      "tune_ap": NaN,
+      "dev_ap": 0.24050252808442352,
+      "test_ap": 0.2673007599919114,
+      "test_roc_auc": 0.9712963607814079,
+      "threshold": 0.15341671487405484,
+      "flagged": 525,
+      "caught": 148,
+      "precision": 0.2819047619047619,
+      "recall": 0.48366013071895425,
+      "accuracy": 0.9871681097546351,
+      "f1": 0.3561973525872443,
+      "test_ap_vs_random": 36.420165314845626
+    },
+    "November boosting (retrained)": {
+      "params": "November settings, November features",
+      "configs_tried": 1,
+      "tune_ap": 0.19223232502610285,
+      "dev_ap": 0.23544028484271098,
+      "test_ap": 0.26323384693474994,
+      "test_roc_auc": 0.9702811545603898,
+      "threshold": 0.18134371587027973,
+      "flagged": 481,
+      "caught": 139,
+      "precision": 0.288981288981289,
+      "recall": 0.4542483660130719,
+      "accuracy": 0.9877917156357182,
+      "f1": 0.3532401524777637,
+      "test_ap_vs_random": 35.866041765524606
+    },
+    "Extra Trees": {
+      "params": {
+        "min_samples_leaf": 25,
+        "max_features": 0.5,
+        "trees": 400
+      },
+      "configs_tried": 4,
+      "tune_ap": 0.21774735932329875,
+      "dev_ap": 0.23300056565491853,
+      "test_ap": 0.2548384806975419,
+      "test_roc_auc": 0.9694335833092107,
+      "threshold": 0.12835719328807263,
+      "flagged": 427,
+      "caught": 118,
+      "precision": 0.27634660421545665,
+      "recall": 0.38562091503267976,
+      "accuracy": 0.9880795337346797,
+      "f1": 0.32196452933151426,
+      "test_ap_vs_random": 34.72215939778632
+    },
+    "Logistic regression": {
+      "params": {
+        "C": 0.01
+      },
+      "configs_tried": 5,
+      "tune_ap": 0.17652958462670662,
+      "dev_ap": 0.18355758877345194,
+      "test_ap": 0.21538479323154508,
+      "test_roc_auc": 0.9607687583373327,
+      "threshold": 0.06717075257968677,
+      "flagged": 500,
+      "caught": 129,
+      "precision": 0.258,
+      "recall": 0.4215686274509804,
+      "accuracy": 0.9868563068140935,
+      "f1": 0.3200992555831265,
+      "test_ap_vs_random": 29.346530013734668
+    }
+  }
+}

@@ -1,0 +1,12 @@
+meta_model,setting,out_of_fold_ap
+Meta: logistic,C=0.01,0.24408320503649608
+Meta: logistic,C=0.1,0.23713117369767125
+Meta: logistic,C=1,0.23604715037428114
+Meta: Extra Trees,"leaf=50, features=0.3",0.2447832292094232
+Meta: Extra Trees,"leaf=50, features=0.6",0.243554604794638
+Meta: Extra Trees,"leaf=200, features=0.3",0.2403164947796992
+Meta: Extra Trees,"leaf=200, features=0.6",0.24271583133481103
+Meta: Random Forest,"leaf=50, features=0.3",0.24050252808442352
+Meta: Random Forest,"leaf=50, features=0.6",0.23453795955100343
+Meta: Random Forest,"leaf=200, features=0.3",0.23918755862853952
+Meta: Random Forest,"leaf=200, features=0.6",0.23601265165487997

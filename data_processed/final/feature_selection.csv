@@ -1,0 +1,17 @@
+step,feature,tune_ap,gain,kept
+0,(November features + old_feed),0.1998,,True
+1,behind_stops,0.2144,0.0146,True
+1,behind2_eta_min,0.2113,0.0114,False
+1,prev_dwell_sec,0.2082,0.0083,False
+1,recent_express_30min,0.2054,0.0056,False
+1,front_stops,0.2052,0.0054,False
+1,behind_n_cars,0.2022,0.0024,False
+1,n_cars,0.2016,0.0018,False
+1,sched_hw_min,0.2003,0.0005,False
+2,sched_hw_min,0.2139,-0.0004,False
+2,prev_dwell_sec,0.2138,-0.0006,False
+2,behind2_eta_min,0.2124,-0.002,False
+2,recent_express_30min,0.2085,-0.0058,False
+2,front_stops,0.2082,-0.0062,False
+2,n_cars,0.2079,-0.0064,False
+2,behind_n_cars,0.2062,-0.0081,False

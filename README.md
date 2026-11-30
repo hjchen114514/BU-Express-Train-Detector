@@ -78,6 +78,24 @@ The raw data is about 15 GB and is gitignored.
 
 ## Running
 
+### Final (December): one notebook
+
+`notebooks/final_checkin.ipynb` holds all the code for the final version: it downloads LAMP
+Jan 2022 – Nov 16, 2026, cleans, makes figs 1–8, builds features, trains and tunes the models, stacks
+them, and scores the test months (Sep 1 – Nov 16, 2026). Outputs go to `data_processed/final/` and
+`figures/final/`; the write-up is `docs/final_checkin.md`. It needs
+`datasets/lamp/LAMP_RT_ALERTS.parquet` (covering up to 2026-11-16), plus the ArcGIS 2024–2025 files
+for the LAMP cross-check.
+
+```bash
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/final_checkin.ipynb
+```
+
+On macOS, LightGBM and XGBoost need OpenMP: `brew install libomp`. A full run takes about
+1 hour on a 16 GB laptop (peak memory 5.6 GB).
+
+### October / November: scripts in `src/`
+
 Run the scripts in order from `src/`:
 
 ```bash

@@ -19,6 +19,25 @@ Run from `src/` with `../.venv/bin/python`:
 
 All constants (stop ids, 25 s threshold, 6:00–22:00 window) live in `src/common.py`.
 
+## Final (December): `notebooks/final_checkin.ipynb`, write-up `docs/final_checkin.md`
+
+- All code is inline in the notebook (user's choice); outputs in `data_processed/final/`, `figures/final/`.
+  `src/` is the October/November pipeline and is left as is. Dev copies of the cells live in the
+  session scratchpad; the notebook is the deliverable.
+- Data: LAMP Subway Performance daily files Jan 2022 – Nov 16, 2026 (alert archive ends 2026-11-17).
+  Months Feb–May + Sep–Nov only (user dropped Dec/Jan), window 8:00–22:00 (fig 3).
+- Feed change: dwells were mostly in 6 s steps until Nov 2024, switched Dec 2024–Mar 2025, timed to
+  the second since Apr 2025 (fig 1b). Old-feed labels have ~2x the 3-stop runs.
+- Split (user-approved): train Apr–May + Sep–Nov 2025, tune Feb–May 2026, test Sep 1 – Nov 16 2026.
+  2022–Nov 2024 joins training only if it helps on tune (5a); switch-over months dropped.
+- Times are clock seconds after local midnight (DST days fixed); alerts matched on `arr_unix`.
+- MIN_SKIPPED stays 3 (user confirmed; 4 would erase the BU Central → Harvard Ave express).
+- Prediction stays at ARRIVAL (user: departure is useless to riders).
+- Models: LR, Nov HGB, LightGBM, XGBoost, CatBoost, Extra Trees, PyTorch NN (search on train → tune),
+  then out-of-fold by week over train+tune, meta models (LR, Extra Trees, RF) on base log-odds + raw
+  features, and a blend of the metas. Threshold = best F1 on out-of-fold predictions.
+  PyTorch must stay at 1 thread (OpenMP deadlock with LightGBM on macOS).
+
 ## Model (November; set while the user was away, pending their review)
 
 - Prediction time = when the train ARRIVES at the current stop. Dwell at that stop is not a
