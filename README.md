@@ -1,4 +1,4 @@
-# CS 506 Final Project: Predicting B Line Express Runs Near BU
+# Predicting B Line Express Runs Near BU
 
 ## Problem
 
@@ -60,7 +60,7 @@ Requires Python 3 (tested on 3.14).
 
 ```bash
 git clone <repo-url>
-cd cs-506-final-project
+cd xxx
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
@@ -115,7 +115,7 @@ Settings such as the dwell threshold (25 s) and the 6:00–22:00 window are in `
 ## Directory Tree
 
 ```
-cs-506-final-project/
+xxx
 ├── datasets/                     # raw MBTA data (not in git)
 │   ├── headway/
 │   ├── travelTime/
