@@ -37,6 +37,12 @@ All constants (stop ids, 25 s threshold, 6:00–22:00 window) live in `src/commo
   then out-of-fold by week over train+tune, meta models (LR, Extra Trees, RF) on base log-odds + raw
   features, and a blend of the metas. Threshold = best F1 on out-of-fold predictions.
   PyTorch must stay at 1 thread (OpenMP deadlock with LightGBM on macOS).
+- External data (cached in `datasets/external/`): Red Sox games (MLB Stats API) and hourly BU
+  weather (Open-Meteo). Forward selection kept temperature, rain and stops behind; Red Sox games,
+  end-of-line lateness and snow were tested and dropped. No congestion feature (user: B line has
+  its own tracks past BU). Fenway non-baseball events skipped (no complete public list).
+- Final model = 3-layer stack: test 27.8% precision, 51.0% recall (562 flagged, 156 caught of 306).
+  The user reports one model's precision and recall only (no LightGBM-vs-stack mixing).
 
 ## Model (November; set while the user was away, pending their review)
 

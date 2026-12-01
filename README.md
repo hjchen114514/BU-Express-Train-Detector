@@ -50,6 +50,8 @@ Successfully predict whether a train will become an express train based on the i
 | MBTA B Line Schedule | The MBTA's proposed schedule | [PDF](https://cdn.mbta.com/sites/default/files/media/route_pdfs/SUB-S3-P4.pdf) |
 | MBTA LAMP Subway Performance Data | Scheduled time of every trip at every stop (schedule-deviation feature) | [performancedata.mbta.com](https://performancedata.mbta.com) |
 | MBTA LAMP alerts (`LAMP_RT_ALERTS`) | Archive of rider alerts (delay-alert feature, label check) | [performancedata.mbta.com](https://performancedata.mbta.com) |
+| MLB Stats API | Red Sox home games at Fenway (tested as a feature, not kept) | [statsapi.mlb.com](https://statsapi.mlb.com) |
+| Open-Meteo historical weather | Hourly rain, snowfall and temperature at BU (rain and temperature are features) | [open-meteo.com](https://open-meteo.com) |
 
 None of these sources says when a train ran express (confirmed by the MBTA and by
 `src/audit_new_data.py`), so express runs are labelled from dwell times. See `docs/november_checkin.md`.
@@ -82,7 +84,8 @@ The raw data is about 15 GB and is gitignored.
 
 `notebooks/final_checkin.ipynb` holds all the code for the final version: it downloads LAMP
 Jan 2022 – Nov 16, 2026, cleans, makes figs 1–8, builds features, trains and tunes the models, stacks
-them, and scores the test months (Sep 1 – Nov 16, 2026). Outputs go to `data_processed/final/` and
+them, and scores the test months (Sep 1 – Nov 16, 2026). It also downloads the Red Sox schedule
+and BU weather (cached in `datasets/external/`). Outputs go to `data_processed/final/` and
 `figures/final/`; the write-up is `docs/final_checkin.md`. It needs
 `datasets/lamp/LAMP_RT_ALERTS.parquet` (covering up to 2026-11-16), plus the ArcGIS 2024–2025 files
 for the LAMP cross-check.
@@ -92,7 +95,11 @@ for the LAMP cross-check.
 ```
 
 On macOS, LightGBM and XGBoost need OpenMP: `brew install libomp`. A full run takes about
-1 hour on a 16 GB laptop (peak memory 5.6 GB).
+1 hour 40 minutes on a 16 GB laptop (peak memory 3.8 GB).
+
+**Result (test months):** the final model, a 3-layer stack of 7 models (including LightGBM, XGBoost,
+CatBoost and a PyTorch neural net), flags 562 trains; 156 of them ran express (**27.8% precision**), out of 306
+express runs (**51.0% recall**). Only 0.73% of trains go express.
 
 ### October / November: scripts in `src/`
 
@@ -120,7 +127,10 @@ xxx
 │   ├── headway/
 │   ├── travelTime/
 │   ├── performance/              # LAMP Subway Performance daily files (download_schedule.py)
-│   └── lamp/                     # LAMP_RT_ALERTS, LAMP_ALL_RT_fields
+│   ├── lamp/                     # LAMP_RT_ALERTS, LAMP_ALL_RT_fields
+│   └── external/                 # Red Sox games + BU weather (downloaded by the final notebook)
+├── notebooks/
+│   └── final_checkin.ipynb       # final version: all code, cleaning → models → results
 ├── src/
 │   ├── common.py                 # stop lists, thresholds, paths
 │   ├── extract.py                # step 1: filter raw CSVs to the B line
@@ -132,8 +142,10 @@ xxx
 │   ├── visualize_model.py        # step 7: model figures 8–12
 │   └── audit_new_data.py         # do the LAMP files contain express ground truth?
 ├── docs/
-│   └── november_checkin.md       # November check-in write-up (models and results)
+│   ├── november_checkin.md       # November check-in write-up (models and results)
+│   └── final_checkin.md          # final write-up
 ├── data_processed/
+│   ├── final/                    # final notebook outputs (tables, figure_data/, data_cleaned/ not in git)
 │   ├── express_trains.parquet    # one row per express departure
 │   ├── dwellTime.csv             # data for fig1
 │   ├── GeneralStats.json         # trip, departure and express departure counts
@@ -142,6 +154,6 @@ xxx
 │   ├── new_data_audit.json       # LAMP dataset audit
 │   ├── figure_data/              # data for fig2–fig7
 │   └── data_cleaned/             # intermediate parquet files (not in git)
-├── figures/                      # fig1–fig12 PNGs
+├── figures/                      # fig1–fig12 PNGs; final/ = final notebook figs 1–8
 └── requirements.txt
 ```
